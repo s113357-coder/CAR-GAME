@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星夜賽車</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background-color: #000; 
+            font-family: 'Microsoft JhengHei', 'PingFang TC', 'Helvetica Neue', sans-serif;
+        }
+        canvas { display: block; }
+        #info {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            z-index: 100;
+        }
+        #game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 48px;
+            text-align: center;
+            display: none; /* Initially hidden */
+            z-index: 101;
+            background: rgba(0,0,0,0.7);
+            padding: 20px 40px;
+            border-radius: 15px;
+        }
+        #game-intro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 200;
+        }
+        #game-intro h1 { font-size: 36px; margin-bottom: 10px; color: #FFD700; }
+        #game-intro h2 { font-size: 24px; margin-top: 20px; border-bottom: 1px solid #555; padding-bottom: 5px; }
+        #game-intro p { font-size: 16px; line-height: 1.6; }
+        #game-intro ul { list-style: none; padding: 0; text-align: left; display: inline-block; margin-top: 10px; }
+        #game-intro li { margin-bottom: 10px; font-size: 16px; }
+        #start-button { 
+            font-size: 24px; 
+            padding: 12px 35px; 
+            margin-top: 25px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 5px; 
+            background-color: #4CAF50; 
+            color: white; 
+            transition: background-color 0.3s;
+        }
+        #start-button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div id="game-intro">
+        <h1>星夜賽車</h1>
+        <p>歡迎來到星夜賽車！在這片寧靜的星空下，駕駛你的紅色賽車，在無盡的跑道上奔馳。閃避障礙、收集金幣，看看你能跑多遠！</p>
+        <h2>遊戲操作</h2>
+        <ul>
+            <li><b>← → (左右箭頭):</b> 變換車道</li>
+            <li><b>空白鍵:</b> 伸長車體，越過低矮障礙物</li>
+            <li><b>↓ (向下箭頭):</b> 在地面時蹲下，在空中時快速降落</li>
+        </ul>
+        <h2>計分規則</h2>
+        <ul>
+            <li>成功越過一組障礙物得 <b>1</b> 分。</li>
+            <li>撿到一個金幣得 <b>5</b> 分。</li>
+        </ul>
+        <button id="start-button">開始遊戲</button>
+    </div>
+
+    <div id="info" style="display: none;">
+        <div id="score">分數: 0</div>
+    </div>
+
+    <div id="game-over">
+        遊戲結束<br>
+        <span id="final-score" style="font-size: 32px;"></span><br>
+        <button id="restart-button" style="font-size: 20px; padding: 10px 20px; margin-top: 20px;">重新開始</button>
+    </div>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('start-button');
+            const gameIntro = document.getElementById('game-intro');
+            const infoDisplay = document.getElementById('info');
+
+            startButton.addEventListener('click', () => {
+                gameIntro.style.display = 'none';
+                infoDisplay.style.display = 'block';
+                init(); // init() is defined in game.js
+            });
+        });
+    </script>
+</body>
+</html>
